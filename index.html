@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英文の基本「18パターン」＆90文マスター</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --be-main: #2563eb;
+      --be-dark: #1d4ed8;
+      --be-light: #eff6ff;
+      --be-border: #bfdbfe;
+      --do-main: #059669;
+      --do-dark: #047857;
+      --do-light: #ecfdf5;
+      --do-border: #a7f3d0;
+      --term-main: #7c3aed;
+      --term-dark: #6d28d9;
+      --term-light: #f5f3ff;
+      --term-border: #ddd6fe;
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #fda4af;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-en {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ヘッダー */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #3730a3 50%, #047857 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #c7d2fe;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 20px;
+      }
+    }
+
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* メインタブ (3タブ) */
+    .nav-tabs {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4px 16px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 10px 6px;
+      border-radius: var(--radius-md);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .nav-tab {
+        font-size: 13px;
+        padding: 11px 10px;
+      }
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    /* メインコンテンツ */
+    main {
+      flex: 1;
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 16px 110px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
+
+    /* ==================== TAB 1: 用語・仕組み 穴埋めテスト ==================== */
+    .term-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .term-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .term-card.ok-card {
+      background: var(--do-light);
+      border-color: var(--do-border);
+    }
+
+    .term-card.ng-card {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .term-num {
+      display: inline-block;
+      background: var(--term-main);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .term-sentence {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 2.1;
+    }
+
+    .term-input {
+      display: inline-block;
+      width: 116px;
+      padding: 3px 8px;
+      margin: 0 4px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      border: 2px solid var(--term-border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--term-dark);
+      outline: none;
+      vertical-align: middle;
+      transition: all 0.14s;
+    }
+
+    .term-input.wide {
+      width: 150px;
+    }
+
+    .term-input.narrow {
+      width: 72px;
+    }
+
+    .term-input:focus {
+      border-color: var(--term-main);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    }
+
+    .term-input.ok {
+      border-color: var(--do-main);
+      background: #dcfce7;
+      color: var(--do-dark);
+    }
+
+    .term-input.ng {
+      border-color: var(--danger);
+      background: #ffe4e6;
+      color: var(--danger);
+    }
+
+    .term-fb {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .term-fb strong {
+      color: var(--term-dark);
+    }
+
+    /* ==================== TAB 2: 18パターン一覧表テスト ==================== */
+    .table-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 800px) {
+      .table-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .table-box {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid;
+    }
+
+    .table-box.be-theme {
+      border-color: var(--be-border);
+    }
+
+    .table-box.do-theme {
+      border-color: var(--do-border);
+    }
+
+    .table-head-banner {
+      padding: 10px 14px;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .be-theme .table-head-banner {
+      background: var(--be-main);
+    }
+
+    .do-theme .table-head-banner {
+      background: var(--do-main);
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    table.matrix th {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 6px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    table.matrix td {
+      border: 1px solid var(--border-light);
+      padding: 8px 6px;
+      vertical-align: middle;
+    }
+
+    .row-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sub);
+      background: var(--bg-subtle);
+      width: 112px;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .merged-future-cell {
+      background: #f8fafc;
+      text-align: center;
+      vertical-align: middle !important;
+      padding: 10px 8px !important;
+    }
+
+    .merged-note {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .matrix-input {
+      width: 100%;
+      padding: 9px 6px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      text-align: center;
+      transition: all 0.14s;
+    }
+
+    .be-theme .matrix-input:focus {
+      border-color: var(--be-main);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .do-theme .matrix-input:focus {
+      border-color: var(--do-main);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .matrix-input.ok {
+      border-color: var(--do-main);
+      background: var(--do-light);
+      color: var(--do-dark);
+    }
+
+    .matrix-input.ng {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .cell-feedback {
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 4px;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    .cell-feedback.ok { color: var(--do-dark); }
+    .cell-feedback.ng { color: var(--danger); }
+
+    /* ボタン共通 */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn {
+      border: none;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-term {
+      background: var(--term-main);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);
+    }
+
+    .btn-primary {
+      background: var(--be-main);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-success {
+      background: var(--do-main);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.24);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .btn-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1.5px solid var(--amber-border);
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border: 1.5px solid var(--danger-border);
+    }
+
+    .score-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 900;
+      background: var(--be-light);
+      color: var(--be-dark);
+      border: 1.5px solid var(--be-border);
+    }
+
+    .score-banner.perfect {
+      background: var(--do-light);
+      color: var(--do-dark);
+      border-color: var(--do-border);
+    }
+
+    /* ==================== TAB 3: 90文テスト ==================== */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .pill.be-pill.active {
+      background: var(--be-main);
+      border-color: var(--be-main);
+    }
+
+    .pill.do-pill.active {
+      background: var(--do-main);
+      border-color: var(--do-main);
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 540px) {
+      .pattern-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    @media (min-width: 820px) {
+      .pattern-grid {
+        grid-template-columns: repeat(9, 1fr);
+      }
+    }
+
+    .pat-btn {
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 7px 4px;
+      border-radius: var(--radius-sm);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transition: all 0.14s;
+    }
+
+    .pat-btn.be-pat { border-color: var(--be-border); }
+    .pat-btn.do-pat { border-color: var(--do-border); }
+
+    .pat-btn.active.be-pat {
+      background: var(--be-main);
+      color: #ffffff;
+      border-color: var(--be-main);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    .pat-btn.active.do-pat {
+      background: var(--do-main);
+      color: #ffffff;
+      border-color: var(--do-main);
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
+    }
+
+    .pat-btn.done:not(.active) {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .pat-sub {
+      font-size: 9.5px;
+      opacity: 0.85;
+    }
+
+    .pattern-header {
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .pattern-header.be-hdr {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+    }
+
+    .pattern-header.do-hdr {
+      background: linear-gradient(135deg, #047857 0%, #10b981 100%);
+    }
+
+    .ph-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .ph-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .ph-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+
+    .ph-note {
+      font-size: 12.5px;
+      opacity: 0.92;
+    }
+
+    .sentence-item {
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--bg-subtle);
+      transition: border-color 0.15s;
+    }
+
+    .sentence-item.focused {
+      border-color: var(--be-main);
+      background: #ffffff;
+    }
+
+    .sentence-item.ok {
+      border-color: var(--do-border);
+      background: var(--do-light);
+    }
+
+    .sentence-item.ng {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .s-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .s-label {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .s-status {
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .s-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .s-input:focus {
+      border-color: var(--be-main);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .s-feedback {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .s-model {
+      font-weight: 900;
+      color: var(--be-dark);
+      margin-bottom: 2px;
+    }
+
+    .s-exp {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .rules-note {
+      font-size: 12px;
+      color: var(--text-sub);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* 画面下固定 ワンタップ記号挿入バー */
+    .symbol-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 9px 14px;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.25);
+    }
+
+    .symbol-bar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .symbol-bar-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+
+    .symbol-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sym-btn {
+      min-width: 44px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #1e293b;
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+    }
+
+    .sym-btn:hover {
+      background: #334155;
+      border-color: #60a5fa;
+    }
+
+    .sym-btn:active {
+      transform: scale(0.92);
+      background: #2563eb;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      z-index: 60;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <span class="brand-sub">基本構造・用語理解 → 一覧表 → 90文アウトプット</span>
+        <h1 class="brand-title">英文の基本「18パターン」＆90文マスター</h1>
+      </div>
+      <div id="globalProgressPill" class="progress-pill">90文進捗: 0 / 90文 正解</div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button id="tabBtnTerms" type="button" class="nav-tab active" onclick="switchTab('terms')">① 用語・仕組み<br>穴埋めテスト</button>
+      <button id="tabBtnTable" type="button" class="nav-tab" onclick="switchTab('table')">② 18パターン<br>一覧表テスト</button>
+      <button id="tabBtnQuiz" type="button" class="nav-tab" onclick="switchTab('quiz')">③ 90文<br>記述チェック</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== TAB 1: 用語・仕組み 穴埋めテスト ==================== -->
+    <section id="viewTerms">
+      <div class="card">
+        <h2 class="section-title">① 用語・仕組み 穴埋めテスト（全13空欄）</h2>
+        <p class="section-desc">
+          まずは英文がどうやってできているか、「人称」「単複」「時制」「動詞の種類」などの基本用語を穴埋めで確認しましょう！
+        </p>
+
+        <div id="termList" class="term-list"></div>
+
+        <div id="termScoreBanner" class="score-banner hidden"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-term" onclick="gradeTerms()">✓ 用語テストを採点する</button>
+          <button type="button" class="btn btn-amber" onclick="toggleTermAnswers()">👀 答えを見る / 隠す</button>
+          <button type="button" class="btn btn-secondary" onclick="resetTerms()">🔄 リセット</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 18パターン一覧表テスト ==================== -->
+    <section id="viewTable" class="hidden">
+      <div class="card">
+        <h2 class="section-title">② 18パターン一覧表テスト</h2>
+        <p class="section-desc">
+          人称・動詞の種類・時制の3つから正しい動詞の形を入力しましょう。
+          <strong>未来形は1人称・2人称・3人称すべて共通なので、1マス入力すればOKです！</strong>
+        </p>
+
+        <div class="table-grid">
+          <!-- be動詞 -->
+          <div class="table-box be-theme">
+            <div class="table-head-banner">
+              <span>be動詞（いる・ある・〜だ）</span>
+              <span style="font-size:11px;font-weight:700;">存在・状態</span>
+            </div>
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th>人称 ＼ 時制</th>
+                  <th>現在形</th>
+                  <th>過去形</th>
+                  <th>未来形（共通）</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyBe"></tbody>
+            </table>
+          </div>
+
+          <!-- do動詞 -->
+          <div class="table-box do-theme">
+            <div class="table-head-banner">
+              <span>do動詞（〜する ※例: play）</span>
+              <span style="font-size:11px;font-weight:700;">動作・気持ち</span>
+            </div>
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th>人称 ＼ 時制</th>
+                  <th>現在形</th>
+                  <th>過去形</th>
+                  <th>未来形（共通）</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyDo"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tableScoreBanner" class="score-banner hidden"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="gradeTable()">✓ 表を採点する</button>
+          <button type="button" class="btn btn-amber" onclick="toggleTableAnswers()">👀 答えを見る / 隠す</button>
+          <button type="button" class="btn btn-secondary" onclick="resetTable()">🔄 リセット</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 90文 記述チェックテスト ==================== -->
+    <section id="viewQuiz" class="hidden">
+      <div class="card" style="padding:14px 16px;">
+        <div class="filter-row">
+          <div class="filter-pills">
+            <button id="fltAll" type="button" class="pill active" onclick="setGroupFilter('ALL')">すべて (18)</button>
+            <button id="fltBe" type="button" class="pill be-pill" onclick="setGroupFilter('BE')">be動詞 (1〜9)</button>
+            <button id="fltDo" type="button" class="pill do-pill" onclick="setGroupFilter('DO')">do動詞 (10〜18)</button>
+          </div>
+          <button type="button" class="btn btn-danger-outline" style="padding:6px 12px;font-size:11.5px;" onclick="confirmResetAll()">履歴をリセット</button>
+        </div>
+        <div id="patternSelectorGrid" class="pattern-grid"></div>
+      </div>
+
+      <div class="card">
+        <div id="patternHeaderBox" class="pattern-header be-hdr">
+          <div class="ph-badges">
+            <span id="phGroupBadge" class="ph-badge">be動詞</span>
+            <span id="phPersonBadge" class="ph-badge">1人称(I)</span>
+            <span id="phTenseBadge" class="ph-badge">現在</span>
+          </div>
+          <div id="phTitle" class="ph-title">No.1（私は医者です。）</div>
+          <div id="phNote" class="ph-note">①肯定文 ②否定文 ③疑問文 ④Yesの答え ⑤Noの答え を入力しよう。</div>
+        </div>
+
+        <div class="rules-note">
+          💡 <strong>優しい自動採点ルール：</strong>大文字・小文字の違い、余分なスペース、ピリオド等の記号の有無、短縮形（<span class="font-en">don't / do not</span>、<span class="font-en">won't / will not</span> など）はすべて正解として判定されます！
+        </div>
+
+        <div id="sentencesContainer"></div>
+
+        <div id="patternScoreBanner" class="score-banner hidden"></div>
+
+        <div class="nav-footer">
+          <button id="prevPatBtn" type="button" class="btn btn-secondary" onclick="movePattern(-1)">← 前のパターン</button>
+          <button type="button" class="btn btn-primary" onclick="gradeCurrentPattern()">✓ 採点する</button>
+          <button id="nextPatBtn" type="button" class="btn btn-success" onclick="movePattern(1)">次のパターンへ →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 画面下固定 ワンタップ記号入力バー -->
+  <div class="symbol-bar">
+    <div class="symbol-bar-inner">
+      <span class="symbol-bar-label">⌨️ 記号ワンタップ入力（フォーカス中の欄に挿入）</span>
+      <div class="symbol-btns">
+        <button type="button" class="sym-btn font-en" title="ピリオド" onmousedown="event.preventDefault()" onclick="insertSymbol('.')">.</button>
+        <button type="button" class="sym-btn font-en" title="カンマ" onmousedown="event.preventDefault()" onclick="insertSymbol(',')">,</button>
+        <button type="button" class="sym-btn font-en" title="疑問符" onmousedown="event.preventDefault()" onclick="insertSymbol('?')">?</button>
+        <button type="button" class="sym-btn font-en" title="感嘆符" onmousedown="event.preventDefault()" onclick="insertSymbol('!')">!</button>
+        <button type="button" class="sym-btn font-en" title="アポストロフィ" onmousedown="event.preventDefault()" onclick="insertSymbol('\'')">'</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // ==================== TAB 1: 用語・仕組み 穴埋め問題データ ====================
+    const TERM_QUESTIONS = [
+      {
+        num: 'Q1',
+        parts: [
+          '英文は基本、',
+          { id: 't_s', placeholder: '漢字2文字', accepts: ['主語', '主語(s)', 's'], display: '主語 (S)', cls: '' },
+          ' ＋ ',
+          { id: 't_v', placeholder: '漢字2文字', accepts: ['動詞', '動詞(v)', 'v'], display: '動詞 (V)', cls: '' },
+          ' の順番でできている。'
+        ],
+        exp: '英語は「誰が（主語 / S）」のすぐ後ろに必ず「何する・どうだ（動詞 / V）」を置きます。'
+      },
+      {
+        num: 'Q2',
+        parts: [
+          '英語の動詞は、「いる・ある・〜だ（存在・状態）」を表す ',
+          { id: 't_bev', placeholder: '英語+動詞', accepts: ['be動詞', 'be', 'bev', 'ビー動詞'], display: 'be動詞', cls: '' },
+          ' と、「〜する（体や心の動き）」を表す ',
+          { id: 't_dov', placeholder: '〇〇動詞', accepts: ['do動詞', '一般動詞', 'do', 'dov', 'ドゥー動詞'], display: 'do動詞（一般動詞）', cls: 'wide' },
+          ' の2種類に分かれる。'
+        ],
+        exp: '「動きがない存在・状態＝be動詞」「体や心の動き＝do動詞（一般動詞）」と区別するのが英語の一番の土台です。'
+      },
+      {
+        num: 'Q3',
+        parts: [
+          '「人称」とは主語が誰のことかを表す分類で、「私・私たち」が ',
+          { id: 't_p1', placeholder: '〇人称', accepts: ['1人称', '一人称', '第1人称', '第一人称'], display: '1人称', cls: '' },
+          '、「あなた・あなたがた」が ',
+          { id: 't_p2', placeholder: '〇人称', accepts: ['2人称', '二人称', '第2人称', '第二人称'], display: '2人称', cls: '' },
+          '、「それ以外（彼・彼女・ケンなど）」が ',
+          { id: 't_p3', placeholder: '〇人称', accepts: ['3人称', '三人称', '第3人称', '第三人称'], display: '3人称', cls: '' },
+          ' である。'
+        ],
+        exp: 'I / we は1人称、you は2人称、それ以外のすべての人やモノは3人称です。'
+      },
+      {
+        num: 'Q4',
+        parts: [
+          '「単複」とは人数や数のことで、1人・1つのときを ',
+          { id: 't_sg', placeholder: '漢字2文字', accepts: ['単数', '単数形'], display: '単数', cls: '' },
+          '、2人以上・2つ以上のときを ',
+          { id: 't_pl', placeholder: '漢字2文字', accepts: ['複数', '複数形'], display: '複数', cls: '' },
+          ' という。'
+        ],
+        exp: '「人称」と「単複」を組み合わせて主語が決まります（例：1人称＋単数＝I）。'
+      },
+      {
+        num: 'Q5',
+        parts: [
+          '「時制」とはいつの話かを表す分類で、',
+          { id: 't_now', placeholder: '〇〇形', accepts: ['現在形', '現在'], display: '現在形', cls: '' },
+          '・',
+          { id: 't_past', placeholder: '〇〇形', accepts: ['過去形', '過去'], display: '過去形', cls: '' },
+          '・',
+          { id: 't_fut', placeholder: '〇〇形', accepts: ['未来形', '未来'], display: '未来形', cls: '' },
+          ' の3つがある。'
+        ],
+        exp: 'yesterday（昨日）などのサインを見て、現在・過去・未来のどれかを決めます。'
+      },
+      {
+        num: 'Q6',
+        parts: [
+          '動詞の種類（2つ）× 人称（3つ）× 時制（3つ）＝ 全部で ',
+          { id: 't_18', placeholder: '数字', accepts: ['18', '１８', '18パターン'], display: '18', cls: 'narrow' },
+          ' パターンに分かれる。'
+        ],
+        exp: '2 × 3 × 3 ＝ 18パターン。この18パターンの表を押さえれば英文の骨格は完成です！'
+      }
+    ];
+
+    let showingTermAnswers = false;
+
+    // ==================== TAB 2: 一覧表データ (未来形は縦結合1マス) ====================
+    const TABLE_ROWS = [
+      { id: '1', label: '1人称単数<br>(I)' },
+      { id: '2', label: '2人称・複数<br>(you / we / they)' },
+      { id: '3', label: '3人称単数<br>(he / she / it)' }
+    ];
+
+    const TABLE_DATA = {
+      be: {
+        present: ['am', 'are', 'is'],
+        past: ['was', 'were', 'was'],
+        future: 'will be'
+      },
+      do: {
+        present: ['play', 'play', 'plays'],
+        past: ['played', 'played', 'played'],
+        future: 'will play'
+      }
+    };
+
+    let showingTableAnswers = false;
+
+    // ==================== TAB 3: 全18パターン（90文）データ ====================
+    const PATTERNS = [
+      // be動詞 (1〜9)
+      {
+        id: 1, group: 'BE', groupLabel: 'be動詞', person: '1人称(I)', tense: '現在',
+        jp: '私は医者です。', note: 'be動詞 / 1人称(I) / 現在',
+        items: [
+          { type: '① 肯定文', ans: 'I am a doctor.', exp: '主語 I に対する現在のbe動詞は am。' },
+          { type: '② 否定文', ans: 'I am not a doctor.', exp: 'be動詞（am）の直後に not を置く。' },
+          { type: '③ 疑問文（あなたは〜？）', ans: 'Are you a doctor?', exp: '「あなたは」と聞くので Are you 〜? に変える。' },
+          { type: '④ Yesの答え', ans: 'Yes, I am.', exp: 'Are you? で聞かれたら I am で答える。' },
+          { type: '⑤ Noの答え', ans: 'No, I am not.', exp: 'No の後ろに I am not を続ける。' }
+        ]
+      },
+      {
+        id: 2, group: 'BE', groupLabel: 'be動詞', person: '1人称(I)', tense: '過去',
+        jp: '私は昨日、忙しかったです。 ※busy', note: 'be動詞 / 1人称(I) / 過去',
+        items: [
+          { type: '① 肯定文', ans: 'I was busy yesterday.', exp: 'busyは形容詞。I の過去be動詞は was。' },
+          { type: '② 否定文', ans: 'I was not busy yesterday.', exp: 'was の後ろに not を置く（wasn\'t も正解）。' },
+          { type: '③ 疑問文（あなたは〜？）', ans: 'Were you busy yesterday?', exp: 'you の過去be動詞は were なので Were you 〜?。' },
+          { type: '④ Yesの答え', ans: 'Yes, I was.', exp: '「私は」で答えるので Yes, I was.。' },
+          { type: '⑤ Noの答え', ans: 'No, I was not.', exp: 'wasn\'t を使って No, I wasn\'t. でも正解。' }
+        ]
+      },
+      {
+        id: 3, group: 'BE', groupLabel: 'be動詞', person: '1人称(I)', tense: '未来',
+        jp: '私は将来、医者になるでしょう。 ※will', note: 'be動詞 / 1人称(I) / 未来',
+        items: [
+          { type: '① 肯定文', ans: 'I will be a doctor.', exp: '未来形は will ＋ 動詞の原形（be）。' },
+          { type: '② 否定文', ans: 'I will not be a doctor.', exp: 'will の後ろに not を置く（won\'t も正解）。' },
+          { type: '③ 疑問文（あなたは〜？）', ans: 'Will you be a doctor?', exp: '助動詞 will を文頭に出して Will you be 〜?。' },
+          { type: '④ Yesの答え', ans: 'Yes, I will.', exp: 'Will you? で聞かれたら Yes, I will.。' },
+          { type: '⑤ Noの答え', ans: 'No, I will not.', exp: 'won\'t を使って No, I won\'t. でも正解。' }
+        ]
+      },
+      {
+        id: 4, group: 'BE', groupLabel: 'be動詞', person: '2人称(you)', tense: '現在',
+        jp: 'あなたは生徒です。', note: 'be動詞 / 2人称(you) / 現在',
+        items: [
+          { type: '① 肯定文', ans: 'You are a student.', exp: '主語 you の現在のbe動詞は are。' },
+          { type: '② 否定文', ans: 'You are not a student.', exp: 'are の後ろに not（aren\'t も正解）。' },
+          { type: '③ 疑問文', ans: 'Are you a student?', exp: 'be動詞 are を文頭に出す。' },
+          { type: '④ Yesの答え（私は〜）', ans: 'Yes, I am.', exp: '「あなたは？」と聞かれたら「私は」で答える。' },
+          { type: '⑤ Noの答え（私は〜）', ans: 'No, I am not.', exp: 'I\'m not を使っても正解。' }
+        ]
+      },
+      {
+        id: 5, group: 'BE', groupLabel: 'be動詞', person: '2人称(you)', tense: '過去',
+        jp: 'あなたは昨日、東京にいました。 ※in Tokyo', note: 'be動詞 / 2人称(you) / 過去',
+        items: [
+          { type: '① 肯定文', ans: 'You were in Tokyo yesterday.', exp: '「〜にいる」はbe動詞。you の過去は were。' },
+          { type: '② 否定文', ans: 'You were not in Tokyo yesterday.', exp: 'were の後ろに not（weren\'t も正解）。' },
+          { type: '③ 疑問文', ans: 'Were you in Tokyo yesterday?', exp: 'were を文頭に出して疑問文にする。' },
+          { type: '④ Yesの答え（私は〜）', ans: 'Yes, I was.', exp: 'I に対する過去のbe動詞は was。' },
+          { type: '⑤ Noの答え（私は〜）', ans: 'No, I was not.', exp: 'wasn\'t を使っても正解。' }
+        ]
+      },
+      {
+        id: 6, group: 'BE', groupLabel: 'be動詞', person: '2人称(you)', tense: '未来',
+        jp: 'あなたは明日、忙しいでしょう。 ※will', note: 'be動詞 / 2人称(you) / 未来',
+        items: [
+          { type: '① 肯定文', ans: 'You will be busy tomorrow.', exp: '形容詞 busy なので will の後ろに be を入れる。' },
+          { type: '② 否定文', ans: 'You will not be busy tomorrow.', exp: 'will の後ろに not（won\'t も正解）。' },
+          { type: '③ 疑問文', ans: 'Will you be busy tomorrow?', exp: 'will を文頭に出す。' },
+          { type: '④ Yesの答え（私は〜）', ans: 'Yes, I will.', exp: 'will で聞かれたら will で答える。' },
+          { type: '⑤ Noの答え（私は〜）', ans: 'No, I will not.', exp: 'won\'t を使っても正解。' }
+        ]
+      },
+      {
+        id: 7, group: 'BE', groupLabel: 'be動詞', person: '3人称単数(he)', tense: '現在',
+        jp: '彼は生徒です。', note: 'be動詞 / 3人称単数(he) / 現在',
+        items: [
+          { type: '① 肯定文', ans: 'He is a student.', exp: '3人称単数 he の現在のbe動詞は is。' },
+          { type: '② 否定文', ans: 'He is not a student.', exp: 'is の後ろに not（isn\'t も正解）。' },
+          { type: '③ 疑問文', ans: 'Is he a student?', exp: 'be動詞 is を文頭に出す。' },
+          { type: '④ Yesの答え', ans: 'Yes, he is.', exp: 'he で聞かれたら he で答える。' },
+          { type: '⑤ Noの答え', ans: 'No, he is not.', exp: 'isn\'t を使っても正解。' }
+        ]
+      },
+      {
+        id: 8, group: 'BE', groupLabel: 'be動詞', person: '3人称単数(he)', tense: '過去',
+        jp: '彼は昨年、医者でした。 ※last year', note: 'be動詞 / 3人称単数(he) / 過去',
+        items: [
+          { type: '① 肯定文', ans: 'He was a doctor last year.', exp: '3人称単数 he の過去のbe動詞は was。' },
+          { type: '② 否定文', ans: 'He was not a doctor last year.', exp: 'was の後ろに not（wasn\'t も正解）。' },
+          { type: '③ 疑問文', ans: 'Was he a doctor last year?', exp: 'was を文頭に出す。' },
+          { type: '④ Yesの答え', ans: 'Yes, he was.', exp: 'he の過去be動詞 was で答える。' },
+          { type: '⑤ Noの答え', ans: 'No, he was not.', exp: 'wasn\'t を使っても正解。' }
+        ]
+      },
+      {
+        id: 9, group: 'BE', groupLabel: 'be動詞', person: '3人称単数(he)', tense: '未来',
+        jp: '彼は明日、忙しいでしょう。 ※will', note: 'be動詞 / 3人称単数(he) / 未来',
+        items: [
+          { type: '① 肯定文', ans: 'He will be busy tomorrow.', exp: '主語に関係なく未来のbe動詞は will be。' },
+          { type: '② 否定文', ans: 'He will not be busy tomorrow.', exp: 'will の後ろに not（won\'t も正解）。' },
+          { type: '③ 疑問文', ans: 'Will he be busy tomorrow?', exp: 'will を文頭に出す。' },
+          { type: '④ Yesの答え', ans: 'Yes, he will.', exp: 'Yes, he will. で答える。' },
+          { type: '⑤ Noの答え', ans: 'No, he will not.', exp: 'won\'t を使っても正解。' }
+        ]
+      },
+      // do動詞 (10〜18)
+      {
+        id: 10, group: 'DO', groupLabel: 'do動詞', person: '1人称(I)', tense: '現在',
+        jp: '私はりんごが好きです。 ※like', note: 'do動詞 / 1人称(I) / 現在',
+        items: [
+          { type: '① 肯定文', ans: 'I like apples.', exp: 'like は一般動詞。I の現在形は原形のまま。' },
+          { type: '② 否定文', ans: "I don't like apples.", exp: '一般動詞の否定は don\'t（do not）。am not はNG！' },
+          { type: '③ 疑問文（あなたは〜？）', ans: 'Do you like apples?', exp: '文頭に Do を置いて原形を続ける。' },
+          { type: '④ Yesの答え', ans: 'Yes, I do.', exp: 'Do you? で聞かれたら Yes, I do.。' },
+          { type: '⑤ Noの答え', ans: "No, I don't.", exp: 'No, I do not. でも正解。' }
+        ]
+      },
+      {
+        id: 11, group: 'DO', groupLabel: 'do動詞', person: '1人称(I)', tense: '過去',
+        jp: '私は昨日、テニスをしました。 ※play', note: 'do動詞 / 1人称(I) / 過去',
+        items: [
+          { type: '① 肯定文', ans: 'I played tennis yesterday.', exp: '一般動詞の過去形は -ed。was は使わない！' },
+          { type: '② 否定文', ans: "I didn't play tennis yesterday.", exp: '過去否定は didn\'t ＋ 動詞の原形（play）。' },
+          { type: '③ 疑問文（あなたは〜？）', ans: 'Did you play tennis yesterday?', exp: '文頭に Did、動詞は原形（play）に戻す。' },
+          { type: '④ Yesの答え', ans: 'Yes, I did.', exp: 'Did you? で聞かれたら Yes, I did.。' },
+          { type: '⑤ Noの答え', ans: "No, I didn't.", exp: 'No, I did not. でも正解。' }
+        ]
+      },
+      {
+        id: 12, group: 'DO', groupLabel: 'do動詞', person: '1人称(I)', tense: '未来',
+        jp: '私は明日、テニスをするでしょう。 ※will', note: 'do動詞 / 1人称(I) / 未来',
+        items: [
+          { type: '① 肯定文', ans: 'I will play tennis tomorrow.', exp: '未来形は will ＋ 動詞の原形（play）。' },
+          { type: '② 否定文', ans: 'I will not play tennis tomorrow.', exp: 'won\'t を使って I won\'t play 〜 でも正解。' },
+          { type: '③ 疑問文（あなたは〜？）', ans: 'Will you play tennis tomorrow?', exp: 'will を文頭に出す。' },
+          { type: '④ Yesの答え', ans: 'Yes, I will.', exp: 'Yes, I will. で答える。' },
+          { type: '⑤ Noの答え', ans: 'No, I will not.', exp: 'won\'t を使っても正解。' }
+        ]
+      },
+      {
+        id: 13, group: 'DO', groupLabel: 'do動詞', person: '2人称(you)', tense: '現在',
+        jp: 'あなたはりんごが好きです。', note: 'do動詞 / 2人称(you) / 現在',
+        items: [
+          { type: '① 肯定文', ans: 'You like apples.', exp: 'you の現在形は原形 like。' },
+          { type: '② 否定文', ans: "You don't like apples.", exp: '一般動詞の否定なので don\'t（do not）。' },
+          { type: '③ 疑問文', ans: 'Do you like apples?', exp: 'Do を文頭に出す。' },
+          { type: '④ Yesの答え（私は〜）', ans: 'Yes, I do.', exp: '「私は」で答える。' },
+          { type: '⑤ Noの答え（私は〜）', ans: "No, I don't.", exp: 'No, I do not. でも正解。' }
+        ]
+      },
+      {
+        id: 14, group: 'DO', groupLabel: 'do動詞', person: '2人称(you)', tense: '過去',
+        jp: 'あなたは昨日、テニスをしました。', note: 'do動詞 / 2人称(you) / 過去',
+        items: [
+          { type: '① 肯定文', ans: 'You played tennis yesterday.', exp: '一般動詞の過去形 played。' },
+          { type: '② 否定文', ans: "You didn't play tennis yesterday.", exp: 'didn\'t ＋ 原形（play）。' },
+          { type: '③ 疑問文', ans: 'Did you play tennis yesterday?', exp: 'Did ＋ 主語 ＋ 原形（play）。' },
+          { type: '④ Yesの答え（私は〜）', ans: 'Yes, I did.', exp: 'Did you? には I did で答える。' },
+          { type: '⑤ Noの答え（私は〜）', ans: "No, I didn't.", exp: 'No, I did not. でも正解。' }
+        ]
+      },
+      {
+        id: 15, group: 'DO', groupLabel: 'do動詞', person: '2人称(you)', tense: '未来',
+        jp: 'あなたは明日、テニスをするでしょう。', note: 'do動詞 / 2人称(you) / 未来',
+        items: [
+          { type: '① 肯定文', ans: 'You will play tennis tomorrow.', exp: 'will ＋ 動詞の原形（play）。' },
+          { type: '② 否定文', ans: 'You will not play tennis tomorrow.', exp: 'won\'t を使っても正解。' },
+          { type: '③ 疑問文', ans: 'Will you play tennis tomorrow?', exp: 'will を文頭に出す。' },
+          { type: '④ Yesの答え（私は〜）', ans: 'Yes, I will.', exp: 'Yes, I will. で答える。' },
+          { type: '⑤ Noの答え（私は〜）', ans: 'No, I will not.', exp: 'won\'t を使っても正解。' }
+        ]
+      },
+      {
+        id: 16, group: 'DO', groupLabel: 'do動詞', person: '3人称単数(she)', tense: '現在',
+        jp: '彼女はりんごが好きです。', note: 'do動詞 / 3人称単数(she) / 現在',
+        items: [
+          { type: '① 肯定文', ans: 'She likes apples.', exp: '3人称単数・現在の一般動詞なので -s をつける！' },
+          { type: '② 否定文', ans: "She doesn't like apples.", exp: 'doesn\'t ＋ 原形（like）。s は does に移る！' },
+          { type: '③ 疑問文', ans: 'Does she like apples?', exp: 'Does ＋ 主語 ＋ 原形（like）。' },
+          { type: '④ Yesの答え', ans: 'Yes, she does.', exp: 'Does she? で聞かれたら Yes, she does.。' },
+          { type: '⑤ Noの答え', ans: "No, she doesn't.", exp: 'No, she does not. でも正解。' }
+        ]
+      },
+      {
+        id: 17, group: 'DO', groupLabel: 'do動詞', person: '3人称単数(she)', tense: '過去',
+        jp: '彼女は昨日、テニスをしました。', note: 'do動詞 / 3人称単数(she) / 過去',
+        items: [
+          { type: '① 肯定文', ans: 'She played tennis yesterday.', exp: '過去形は主語に関係なく played。' },
+          { type: '② 否定文', ans: "She didn't play tennis yesterday.", exp: 'didn\'t ＋ 原形（play）。' },
+          { type: '③ 疑問文', ans: 'Did she play tennis yesterday?', exp: 'Did ＋ she ＋ 原形（play）。' },
+          { type: '④ Yesの答え', ans: 'Yes, she did.', exp: 'Yes, she did. で答える。' },
+          { type: '⑤ Noの答え', ans: "No, she didn't.", exp: 'No, she did not. でも正解。' }
+        ]
+      },
+      {
+        id: 18, group: 'DO', groupLabel: 'do動詞', person: '3人称単数(she)', tense: '未来',
+        jp: '彼女は明日、テニスをするでしょう。', note: 'do動詞 / 3人称単数(she) / 未来',
+        items: [
+          { type: '① 肯定文', ans: 'She will play tennis tomorrow.', exp: '未来形は主語に関係なく will ＋ 原形。' },
+          { type: '② 否定文', ans: 'She will not play tennis tomorrow.', exp: 'won\'t を使っても正解。' },
+          { type: '③ 疑問文', ans: 'Will she play tennis tomorrow?', exp: 'will を文頭に出す。' },
+          { type: '④ Yesの答え', ans: 'Yes, she will.', exp: 'Yes, she will. で答える。' },
+          { type: '⑤ Noの答え', ans: 'No, she will not.', exp: 'won\'t を使っても正解。' }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'eng_18patterns_90_progress_v2';
+
+    let state = {
+      activeTab: 'terms',
+      groupFilter: 'ALL',
+      currentPatternId: 1,
+      lastFocusedInputId: null,
+      solvedMap: {}
+    };
+
+    // ==================== 初期化 ====================
+    function init() {
+      loadProgress();
+      renderTerms();
+      renderTables();
+      renderPatternSelector();
+      renderCurrentPattern();
+      updateGlobalProgress();
+
+      // 画面内のすべてのテキスト入力欄のフォーカスを追跡して記号バーを機能させる
+      document.addEventListener('focusin', function (e) {
+        if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'text' && e.target.id) {
+          state.lastFocusedInputId = e.target.id;
+        }
+      });
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.solvedMap = parsed;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.solvedMap));
+      } catch (e) {}
+      updateGlobalProgress();
+    }
+
+    function updateGlobalProgress() {
+      const count = Object.values(state.solvedMap).filter(Boolean).length;
+      document.getElementById('globalProgressPill').textContent = '90文進捗: ' + count + ' / 90文 正解';
+    }
+
+    // ==================== タブ切替 ====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.getElementById('tabBtnTerms').classList.toggle('active', tab === 'terms');
+      document.getElementById('tabBtnTable').classList.toggle('active', tab === 'table');
+      document.getElementById('tabBtnQuiz').classList.toggle('active', tab === 'quiz');
+
+      document.getElementById('viewTerms').classList.toggle('hidden', tab !== 'terms');
+      document.getElementById('viewTable').classList.toggle('hidden', tab !== 'table');
+      document.getElementById('viewQuiz').classList.toggle('hidden', tab !== 'quiz');
+    }
+
+    // ==================== TAB 1: 用語・仕組み レンダリング＆採点 ====================
+    function renderTerms() {
+      const container = document.getElementById('termList');
+      container.innerHTML = TERM_QUESTIONS.map(function (q, qIdx) {
+        const htmlParts = q.parts.map(function (part) {
+          if (typeof part === 'string') return part;
+          return '<input id="' + part.id + '" type="text" class="term-input ' + part.cls + '" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="' + part.placeholder + '">';
+        }).join('');
+
+        return '<div id="term_card_' + qIdx + '" class="term-card">' +
+          '<div class="term-sentence"><span class="term-num">' + q.num + '</span>' + htmlParts + '</div>' +
+          '<div id="term_fb_' + qIdx + '" class="term-fb hidden"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function normalizeTerm(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[\s　]+/g, '')
+        .replace(/[（）\(\)]/g, '')
+        .replace(/[１]/g, '1')
+        .replace(/[２]/g, '2')
+        .replace(/[３]/g, '3')
+        .replace(/[８]/g, '8');
+    }
+
+    function gradeTerms() {
+      let okTotal = 0;
+      let blankTotal = 0;
+
+      TERM_QUESTIONS.forEach(function (q, qIdx) {
+        let qAllOk = true;
+        const answersDisplay = [];
+
+        q.parts.forEach(function (part) {
+          if (typeof part === 'string') return;
+          blankTotal++;
+          const inp = document.getElementById(part.id);
+          const val = normalizeTerm(inp.value);
+          const isOk = part.accepts.some(function (a) { return normalizeTerm(a) === val; });
+
+          inp.classList.remove('ok', 'ng');
+          if (isOk) {
+            okTotal++;
+            inp.classList.add('ok');
+          } else {
+            qAllOk = false;
+            inp.classList.add('ng');
+          }
+          answersDisplay.push(part.display);
+        });
+
+        const card = document.getElementById('term_card_' + qIdx);
+        const fb = document.getElementById('term_fb_' + qIdx);
+        card.classList.remove('ok-card', 'ng-card');
+        card.classList.add(qAllOk ? 'ok-card' : 'ng-card');
+
+        fb.classList.remove('hidden');
+        fb.innerHTML = '<strong>答え：' + answersDisplay.join(' ／ ') + '</strong><br>💡 ' + q.exp;
+      });
+
+      const banner = document.getElementById('termScoreBanner');
+      banner.classList.remove('hidden', 'perfect');
+      if (okTotal === blankTotal) {
+        banner.classList.add('perfect');
+        banner.textContent = '🎉 パーフェクト！ ' + okTotal + ' / ' + blankTotal + ' 正解！次は「② 18パターン一覧表テスト」へ進もう！';
+      } else {
+        banner.textContent = '採点結果：' + okTotal + ' / ' + blankTotal + ' 正解（赤い空欄を確認してもう一度チャレンジ！）';
+      }
+    }
+
+    function toggleTermAnswers() {
+      showingTermAnswers = !showingTermAnswers;
+      TERM_QUESTIONS.forEach(function (q, qIdx) {
+        const fb = document.getElementById('term_fb_' + qIdx);
+        const answersDisplay = q.parts.filter(function (p) { return typeof p !== 'string'; }).map(function (p) { return p.display; });
+        if (showingTermAnswers) {
+          fb.classList.remove('hidden');
+          fb.innerHTML = '<strong>答え：' + answersDisplay.join(' ／ ') + '</strong><br>💡 ' + q.exp;
+        } else {
+          const card = document.getElementById('term_card_' + qIdx);
+          if (!card.classList.contains('ok-card') && !card.classList.contains('ng-card')) {
+            fb.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    function resetTerms() {
+      showingTermAnswers = false;
+      renderTerms();
+      document.getElementById('termScoreBanner').classList.add('hidden');
+      showToast('用語テストをリセットしました');
+    }
+
+    // ==================== TAB 2: 一覧表レンダリング＆採点 (未来形は縦結合1マス) ====================
+    function renderTables() {
+      buildTableBody('be', 'tbodyBe');
+      buildTableBody('do', 'tbodyDo');
+    }
+
+    function buildTableBody(type, tbodyId) {
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = TABLE_ROWS.map(function (row, rIdx) {
+        const presentId = 'tbl_' + type + '_p_' + rIdx;
+        const presentFb = 'tblfb_' + type + '_p_' + rIdx;
+        const pastId = 'tbl_' + type + '_a_' + rIdx;
+        const pastFb = 'tblfb_' + type + '_a_' + rIdx;
+
+        let futureCellHtml = '';
+        if (rIdx === 0) {
+          const futureId = 'tbl_' + type + '_f';
+          const futureFb = 'tblfb_' + type + '_f';
+          futureCellHtml = '<td rowspan="3" class="merged-future-cell">' +
+            '<div class="merged-note">すべて共通<br>(1個だけでOK)</div>' +
+            '<input id="' + futureId + '" type="text" class="matrix-input font-en" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="未来形">' +
+            '<div id="' + futureFb + '" class="cell-feedback"></div>' +
+          '</td>';
+        }
+
+        return '<tr>' +
+          '<td class="row-label">' + row.label + '</td>' +
+          '<td>' +
+            '<input id="' + presentId + '" type="text" class="matrix-input font-en" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="現在">' +
+            '<div id="' + presentFb + '" class="cell-feedback"></div>' +
+          '</td>' +
+          '<td>' +
+            '<input id="' + pastId + '" type="text" class="matrix-input font-en" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="過去">' +
+            '<div id="' + pastFb + '" class="cell-feedback"></div>' +
+          '</td>' +
+          futureCellHtml +
+        '</tr>';
+      }).join('');
+    }
+
+    function gradeTable() {
+      let correctCount = 0;
+      const total = 14; // (現在3 + 過去3 + 未来1) × 2表 = 14マス
+
+      ['be', 'do'].forEach(function (type) {
+        for (let r = 0; r < 3; r++) {
+          checkMatrixCell('tbl_' + type + '_p_' + r, 'tblfb_' + type + '_p_' + r, TABLE_DATA[type].present[r]) && correctCount++;
+          checkMatrixCell('tbl_' + type + '_a_' + r, 'tblfb_' + type + '_a_' + r, TABLE_DATA[type].past[r]) && correctCount++;
+        }
+        checkMatrixCell('tbl_' + type + '_f', 'tblfb_' + type + '_f', TABLE_DATA[type].future) && correctCount++;
+      });
+
+      const banner = document.getElementById('tableScoreBanner');
+      banner.classList.remove('hidden', 'perfect');
+      if (correctCount === total) {
+        banner.classList.add('perfect');
+        banner.textContent = '🎉 パーフェクト！ ' + total + ' / ' + total + ' マス全問正解！次は「③ 90文 記述チェック」へ進もう！';
+      } else {
+        banner.textContent = '採点結果：' + correctCount + ' / ' + total + ' マス正解（赤いマスの答えを確認して再挑戦しよう！）';
+      }
+    }
+
+    function checkMatrixCell(inpId, fbId, expected) {
+      const inp = document.getElementById(inpId);
+      const fb = document.getElementById(fbId);
+      const ok = normalizeSimple(inp.value) === normalizeSimple(expected);
+
+      inp.classList.remove('ok', 'ng');
+      fb.classList.remove('ok', 'ng');
+
+      if (ok) {
+        inp.classList.add('ok');
+        fb.classList.add('ok');
+        fb.textContent = '⭕ 正解';
+      } else {
+        inp.classList.add('ng');
+        fb.classList.add('ng');
+        fb.textContent = '答え: ' + expected;
+      }
+      return ok;
+    }
+
+    function toggleTableAnswers() {
+      showingTableAnswers = !showingTableAnswers;
+      ['be', 'do'].forEach(function (type) {
+        for (let r = 0; r < 3; r++) {
+          toggleCellAnswer('tbl_' + type + '_p_' + r, 'tblfb_' + type + '_p_' + r, TABLE_DATA[type].present[r]);
+          toggleCellAnswer('tbl_' + type + '_a_' + r, 'tblfb_' + type + '_a_' + r, TABLE_DATA[type].past[r]);
+        }
+        toggleCellAnswer('tbl_' + type + '_f', 'tblfb_' + type + '_f', TABLE_DATA[type].future);
+      });
+    }
+
+    function toggleCellAnswer(inpId, fbId, expected) {
+      const inp = document.getElementById(inpId);
+      const fb = document.getElementById(fbId);
+      if (showingTableAnswers) {
+        fb.textContent = '答え: ' + expected;
+        fb.classList.remove('ng');
+        fb.classList.add('ok');
+      } else {
+        if (!inp.classList.contains('ok') && !inp.classList.contains('ng')) {
+          fb.textContent = '';
+          fb.className = 'cell-feedback';
+        }
+      }
+    }
+
+    function resetTable() {
+      showingTableAnswers = false;
+      renderTables();
+      document.getElementById('tableScoreBanner').classList.add('hidden');
+      showToast('一覧表をリセットしました');
+    }
+
+    // ==================== TAB 3: 90文テスト ====================
+    function getFilteredPatterns() {
+      if (state.groupFilter === 'ALL') return PATTERNS;
+      return PATTERNS.filter(function (p) { return p.group === state.groupFilter; });
+    }
+
+    function setGroupFilter(flt) {
+      state.groupFilter = flt;
+      document.getElementById('fltAll').classList.toggle('active', flt === 'ALL');
+      document.getElementById('fltBe').classList.toggle('active', flt === 'BE');
+      document.getElementById('fltDo').classList.toggle('active', flt === 'DO');
+
+      const list = getFilteredPatterns();
+      if (!list.some(function (p) { return p.id === state.currentPatternId; })) {
+        state.currentPatternId = list[0].id;
+      }
+      renderPatternSelector();
+      renderCurrentPattern();
+    }
+
+    function isPatternDone(patId) {
+      for (let i = 0; i < 5; i++) {
+        if (!state.solvedMap[patId + '-' + i]) return false;
+      }
+      return true;
+    }
+
+    function renderPatternSelector() {
+      const grid = document.getElementById('patternSelectorGrid');
+      const list = getFilteredPatterns();
+      grid.innerHTML = list.map(function (p) {
+        const done = isPatternDone(p.id);
+        const cls = [
+          'pat-btn',
+          p.group === 'BE' ? 'be-pat' : 'do-pat',
+          p.id === state.currentPatternId ? 'active' : '',
+          done ? 'done' : ''
+        ].filter(Boolean).join(' ');
+
+        return '<button type="button" class="' + cls + '" onclick="selectPattern(' + p.id + ')">' +
+          '<span>' + (done ? '✓ ' : '') + 'No.' + p.id + '</span>' +
+          '<span class="pat-sub">' + p.tense + '</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    function selectPattern(patId) {
+      state.currentPatternId = patId;
+      renderPatternSelector();
+      renderCurrentPattern();
+    }
+
+    function movePattern(delta) {
+      const list = getFilteredPatterns();
+      const idx = list.findIndex(function (p) { return p.id === state.currentPatternId; });
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < list.length) {
+        selectPattern(list[nextIdx].id);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderCurrentPattern() {
+      const p = PATTERNS.find(function (x) { return x.id === state.currentPatternId; });
+      const hdr = document.getElementById('patternHeaderBox');
+      hdr.className = 'pattern-header ' + (p.group === 'BE' ? 'be-hdr' : 'do-hdr');
+
+      document.getElementById('phGroupBadge').textContent = p.groupLabel;
+      document.getElementById('phPersonBadge').textContent = p.person;
+      document.getElementById('phTenseBadge').textContent = p.tense;
+      document.getElementById('phTitle').textContent = 'No.' + p.id + '（' + p.jp + '）';
+      document.getElementById('phNote').textContent = p.note + ' ／ ①肯定文 ②否定文 ③疑問文 ④Yes ⑤No の5文を書こう！';
+
+      const container = document.getElementById('sentencesContainer');
+      container.innerHTML = p.items.map(function (item, idx) {
+        const inpId = 'sent_input_' + idx;
+        const alreadyOk = !!state.solvedMap[p.id + '-' + idx];
+        return '<div id="sent_wrap_' + idx + '" class="sentence-item">' +
+          '<div class="s-label-row">' +
+            '<span class="s-label">' + item.type + '</span>' +
+            '<span id="sent_status_' + idx + '" class="s-status">' + (alreadyOk ? '✅ クリア済' : '') + '</span>' +
+          '</div>' +
+          '<input id="' + inpId + '" type="text" class="s-input font-en" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="英語を入力..." onfocus="onSentenceFocus(\'' + inpId + '\', ' + idx + ')">' +
+          '<div id="sent_fb_' + idx + '" class="s-feedback hidden"></div>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('patternScoreBanner').classList.add('hidden');
+
+      const list = getFilteredPatterns();
+      const idx = list.findIndex(function (x) { return x.id === state.currentPatternId; });
+      document.getElementById('prevPatBtn').disabled = (idx <= 0);
+      document.getElementById('nextPatBtn').disabled = (idx >= list.length - 1);
+
+      state.lastFocusedInputId = 'sent_input_0';
+    }
+
+    function onSentenceFocus(inpId, idx) {
+      state.lastFocusedInputId = inpId;
+      for (let i = 0; i < 5; i++) {
+        const wrap = document.getElementById('sent_wrap_' + i);
+        if (wrap) wrap.classList.toggle('focused', i === idx);
+      }
+    }
+
+    // ==================== ワンタップ記号挿入 ====================
+    function insertSymbol(sym) {
+      const targetId = state.lastFocusedInputId;
+      const el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+
+      const start = (typeof el.selectionStart === 'number') ? el.selectionStart : el.value.length;
+      const end = (typeof el.selectionEnd === 'number') ? el.selectionEnd : el.value.length;
+      const val = el.value;
+
+      el.value = val.slice(0, start) + sym + val.slice(end);
+      const nextPos = start + sym.length;
+      el.focus();
+      try {
+        el.setSelectionRange(nextPos, nextPos);
+      } catch (e) {}
+    }
+
+    // ==================== 柔軟な自動採点ロジック ====================
+    function normalizeSimple(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+    }
+
+    function normalizeEnglish(str) {
+      let s = String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[.,?!。、？！]+/g, '')
+        .replace(/\s+/g, ' ');
+
+      const pairs = [
+        [/\bdon't\b/g, 'do not'],
+        [/\bdoesn't\b/g, 'does not'],
+        [/\bdidn't\b/g, 'did not'],
+        [/\bisn't\b/g, 'is not'],
+        [/\baren't\b/g, 'are not'],
+        [/\bwasn't\b/g, 'was not'],
+        [/\bweren't\b/g, 'were not'],
+        [/\bwon't\b/g, 'will not'],
+        [/\bi'm\b/g, 'i am'],
+        [/\byou're\b/g, 'you are'],
+        [/\bhe's\b/g, 'he is'],
+        [/\bshe's\b/g, 'she is']
+      ];
+
+      pairs.forEach(function (pair) {
+        s = s.replace(pair[0], pair[1]);
+      });
+
+      return s.replace(/\s+/g, ' ').trim();
+    }
+
+    function gradeCurrentPattern() {
+      const p = PATTERNS.find(function (x) { return x.id === state.currentPatternId; });
+      let okCount = 0;
+
+      p.items.forEach(function (item, idx) {
+        const inp = document.getElementById('sent_input_' + idx);
+        const wrap = document.getElementById('sent_wrap_' + idx);
+        const status = document.getElementById('sent_status_' + idx);
+        const fb = document.getElementById('sent_fb_' + idx);
+
+        const isOk = normalizeEnglish(inp.value) === normalizeEnglish(item.ans) && inp.value.trim() !== '';
+
+        wrap.classList.remove('ok', 'ng', 'focused');
+        fb.classList.remove('hidden');
+
+        if (isOk) {
+          okCount++;
+          wrap.classList.add('ok');
+          status.textContent = '✅ 正解！';
+          status.style.color = '#047857';
+          state.solvedMap[p.id + '-' + idx] = true;
+        } else {
+          wrap.classList.add('ng');
+          status.textContent = '❌ もう一度';
+          status.style.color = '#e11d48';
+        }
+
+        fb.innerHTML =
+          '<div class="s-model font-en">模範解答：' + item.ans + '</div>' +
+          '<div class="s-exp">💡 ' + item.exp + '</div>';
+      });
+
+      saveProgress();
+      renderPatternSelector();
+
+      const banner = document.getElementById('patternScoreBanner');
+      banner.classList.remove('hidden', 'perfect');
+      if (okCount === 5) {
+        banner.classList.add('perfect');
+        banner.textContent = '🎉 No.' + p.id + ' パーフェクト！（5 / 5 正解）';
+      } else {
+        banner.textContent = 'No.' + p.id + ' 採点結果：' + okCount + ' / 5 正解（模範解答と見比べて直してみよう！）';
+      }
+    }
+
+    function confirmResetAll() {
+      state.solvedMap = {};
+      saveProgress();
+      renderPatternSelector();
+      renderCurrentPattern();
+      showToast('90文の進捗履歴をリセットしました');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(function () {
+        t.classList.add('hidden');
+      }, 2200);
+    }
+
+    init();
+  </script>
+</body>
+</html>
